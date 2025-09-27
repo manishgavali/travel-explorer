@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Explorer — Discover Exotic Destinations</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <meta name="description" content="Travel Explorer — beautiful static landing page showcasing exotic destinations with video hero, parallax sections, sliders and booking UI.">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+
+  <!-- NAVBAR -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="fa-solid fa-location-dot me-2 logo-icon"></i>
+        <span class="brand-text">TravelExplorer</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiences">Experiences</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking">Booking</a></li>
+          <li class="nav-item ms-3"><button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO: Fullscreen video background -->
+  <header class="hero-section">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="assets/videos/hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content container text-center">
+      <h1 class="display-5 fw-bold hero-title">Discover <span class="accent">Exotic</span> Destinations</h1>
+      <p class="lead hero-sub">Curated trips, immersive experiences, and unforgettable memories.</p>
+      <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="#destinations" class="btn btn-light btn-lg">Explore Destinations</a>
+        <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#bookingModal">Start Booking</button>
+      </div>
+
+      <div class="quick-stats d-flex justify-content-center gap-4 mt-5">
+        <div class="stat">
+          <div class="stat-num" data-target="128">0</div>
+          <div class="stat-label">Trips</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="54">0</div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="24">0</div>
+          <div class="stat-label">Partners</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PARALLAX DESTINATIONS -->
+  <section id="destinations" class="parallax-section section-pad">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2 class="section-title">Top Destinations</h2>
+        <p class="section-sub">Handpicked places for unforgettable journeys.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card hover-card">
+            <img src="assets/images/tropical archipelago.jpg" class="card-img-top" alt="Destination 1">
+            <div class="card-body">
+              <h5 class="card-title">Tropical Archipelago</h5>
+              <p class="card-text">Crystal waters, white sand beaches and private island resorts.</p>
+              <a href="#" class="stretched-link">View packages</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card hover-card">
+            <img src="assets/images/highland retreat.jpg" class="card-img-top" alt="Destination 2">
+            <div class="card-body">
+              <h5 class="card-title">Highland Retreats</h5>
+              <p class="card-text">Misty mountains, scenic treks and cozy cabins.</p>
+              <a href="#" class="stretched-link">View packages</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card hover-card">
+            <img src="assets/images/Desert Wonders.jpg" class="card-img-top" alt="Destination 3">
+            <div class="card-body">
+              <h5 class="card-title">Desert Wonders</h5>
+              <p class="card-text">Golden dunes, starry nights & luxury camps under the sky.</p>
+              <a href="#" class="stretched-link">View packages</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES: Carousel -->
+  <section id="experiences" class="section-pad">
+    <div class="container">
+      <div class="section-header text-center mb-4">
+        <h2 class="section-title">Featured Experiences</h2>
+        <p class="section-sub">Choose an experience — we’ll handle the rest.</p>
+      </div>
+
+      <!-- Bootstrap Carousel -->
+      <div id="experienceCarousel" class="carousel slide shadow-lg" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-6">
+                <img src="assets/images/Sunset Sailing.jpg" class="d-block w-100 carousel-img" alt="Slide 1">
+              </div>
+              <div class="col-md-6 p-4">
+                <h3>Sunset Sailing</h3>
+                <p>Private yacht cruises with tapas and sunset views — premium experience.</p>
+                <ul class="list-unstyled">
+                  <li><i class="fa-solid fa-check me-2"></i>Private guide</li>
+                  <li><i class="fa-solid fa-check me-2"></i>Light refreshments</li>
+                  <li><i class="fa-solid fa-check me-2"></i>Photographer optional</li>
+                </ul>
+                <a class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#bookingModal">Book this</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-6 order-md-2">
+                <img src="assets/images/mount-batur-trekking.jpg" class="d-block w-100 carousel-img" alt="Slide 2">
+              </div>
+              <div class="col-md-6 p-4 order-md-1">
+                <h3>Mountain Sunrise Trek</h3>
+                <p>Guided sunrise trek to the viewpoint with breakfast at the top.</p>
+                <a class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#bookingModal">Book this</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-6">
+                <img src="assets/images/Desert Stargazing.jpg" class="d-block w-100 carousel-img" alt="Slide 3">
+              </div>
+              <div class="col-md-6 p-4">
+                <h3>Desert Stargazing</h3>
+                <p>Luxury campsite, telescope session and local folklore stories.</p>
+                <a class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#bookingModal">Book this</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#experienceCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#experienceCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PARALLAX -->
+  <section id="gallery" class="parallax-image section-pad">
+    <div class="container text-center text-white">
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-sub">Moments from our trips — get inspired.</p>
+
+      <div class="row g-3 mt-4">
+        <div class="col-md-4">
+          <div class="img-card"><img src="assets/images/slide-1.jpg" alt=""></div>
+        </div>
+        <div class="col-md-4">
+          <div class="img-card"><img src="assets/images/slide-2.jpg" alt=""></div>
+        </div>
+        <div class="col-md-4">
+          <div class="img-card"><img src="assets/images/slide-3.jpg" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING (UI) -->
+  <section id="booking" class="section-pad">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 pe-lg-5">
+          <h2 class="section-title">Start your journey</h2>
+          <p class="lead">Fill the booking form — we’ll follow up within 24 hours.</p>
+
+          <ul class="list-unstyled lead">
+            <li><i class="fa-solid fa-check me-2 accent"></i>Flexible dates</li>
+            <li><i class="fa-solid fa-check me-2 accent"></i>Custom itineraries</li>
+            <li><i class="fa-solid fa-check me-2 accent"></i>24/7 support</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <form id="bookingForm" class="booking-form bg-light p-4 rounded shadow-sm">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label">Full name</label>
+                <input type="text" class="form-control" id="name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Destination</label>
+                <select class="form-select" id="destination" required>
+                  <option value="">Choose...</option>
+                  <option>Tropical Archipelago</option>
+                  <option>Highland Retreats</option>
+                  <option>Desert Wonders</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Travelers</label>
+                <input type="number" class="form-control" id="travelers" min="1" value="2" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Arrival</label>
+                <input type="date" class="form-control" id="arrival" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Departure</label>
+                <input type="date" class="form-control" id="departure" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Comments</label>
+                <textarea class="form-control" id="comments" rows="3" placeholder="Any special requests"></textarea>
+              </div>
+              <div class="col-12 text-end mt-2">
+                <button type="submit" class="btn btn-primary">Request Booking</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div class="mb-2 mb-md-0">
+        <strong>TravelExplorer</strong> © <span id="year"></span>
+      </div>
+      <div class="socials">
+        <a href="#" class="me-3"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="me-3"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL (same as booking form but in modal) -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content overflow-hidden">
+        <div class="modal-header">
+          <h5 class="modal-title">Quick Booking</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="modalBookingForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input class="form-control" id="mName" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="mEmail" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Destination</label>
+              <select class="form-select" id="mDestination" required>
+                <option value="">Choose...</option>
+                <option>Tropical Archipelago</option>
+                <option>Highland Retreats</option>
+                <option>Desert Wonders</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Travelers</label>
+              <input type="number" class="form-control" id="mTravelers" min="1" value="2" required>
+            </div>
+            <div class="col-12 text-end">
+              <button class="btn btn-primary" type="submit">Send Request</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
